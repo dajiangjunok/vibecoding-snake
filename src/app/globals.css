@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    @apply h-full;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  }
+  
+  body {
+    @apply bg-dark-bg text-white overflow-hidden;
+    background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
+  }
+}
+
+@layer components {
+  .neon-border {
+    @apply border-2 border-neon-green;
+    box-shadow: 0 0 10px #00ff00, inset 0 0 10px rgba(0, 255, 0, 0.1);
+  }
+  
+  .neon-text {
+    @apply text-neon-green;
+    text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 15px #00ff00;
+  }
+  
+  .game-cell {
+    @apply w-4 h-4 border border-gray-800;
+    background: rgba(255, 255, 255, 0.02);
+  }
+  
+  .snake-body {
+    @apply bg-neon-green;
+    box-shadow: 0 0 5px #00ff00;
+    animation: glow 1s ease-in-out infinite alternate;
+  }
+  
+  .snake-head {
+    @apply bg-neon-blue;
+    box-shadow: 0 0 8px #00ffff;
+    animation: glow 0.8s ease-in-out infinite alternate;
+  }
+  
+  .food {
+    @apply bg-neon-pink rounded-full;
+    box-shadow: 0 0 10px #ff00ff;
+    animation: pulse-fast 1s infinite;
+  }
+  
+  .game-board {
+    @apply neon-border bg-black bg-opacity-50;
+    backdrop-filter: blur(10px);
+  }
+}
